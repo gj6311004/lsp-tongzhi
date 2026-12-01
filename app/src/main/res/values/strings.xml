@@ -7,8 +7,10 @@
     <string name="open_settings_failed">打不开系统设置页，请手动到「设置 → 通知 → 通知使用权」里开启</string>
 
     <string name="search_hint">搜索标题、内容或应用</string>
+    <string name="subtitle_count">共 %1$d 条记录</string>
+    <string name="subtitle_search">搜到 %1$d 条 / 库内共 %2$d 条</string>
     <string name="empty_text">还没有记录\n点右上角菜单里的「选择应用」，勾选要记录的 App</string>
-    <string name="empty_search">没有匹配的记录</string>
+    <string name="empty_search">没有匹配的记录\n（搜索会翻遍全部历史）</string>
     <string name="untitled">（无标题）</string>
 
     <string name="picker_title">选择要记录的应用</string>

@@ -93,11 +93,26 @@ public class MainActivity extends AppCompatActivity implements RecordAdapter.Cal
     }
 
     private void reload() {
-        List<Record> data = DbHelper.get(this).list(query, LIST_LIMIT);
+        DbHelper db = DbHelper.get(this);
+        boolean searching = !TextUtils.isEmpty(query);
+        // 平时只加载最近 N 条保证流畅；搜索时不限条数，几年前的记录也能翻到
+        List<Record> data = db.list(query, searching ? 0 : LIST_LIMIT);
         adapter.submit(data);
         boolean empty = data.isEmpty();
         emptyView.setVisibility(empty ? View.VISIBLE : View.GONE);
-        emptyView.setText(query.isEmpty() ? R.string.empty_text : R.string.empty_search);
+        emptyView.setText(searching ? R.string.empty_search : R.string.empty_text);
+
+        androidx.appcompat.app.ActionBar bar = getSupportActionBar();
+        if (bar != null) {
+            int total = db.count();
+            if (total == 0) {
+                bar.setSubtitle(null);
+            } else if (searching) {
+                bar.setSubtitle(getString(R.string.subtitle_search, data.size(), total));
+            } else {
+                bar.setSubtitle(getString(R.string.subtitle_count, total));
+            }
+        }
     }
 
     private void openListenerSettings() {

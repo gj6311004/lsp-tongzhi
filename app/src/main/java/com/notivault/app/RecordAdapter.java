@@ -78,8 +78,8 @@ public class RecordAdapter extends RecyclerView.Adapter<RecordAdapter.VH> {
         if (!TextUtils.isEmpty(r.subText)) {
             meta.append(" · ").append(r.subText);
         }
-        meta.append("  ").append(formatTime(r.postedAt));
         holder.meta.setText(meta.toString());
+        holder.time.setText(formatTime(r.postedAt));
 
         Bitmap bitmap = null;
         if (!TextUtils.isEmpty(r.iconPath)) {
@@ -103,14 +103,10 @@ public class RecordAdapter extends RecyclerView.Adapter<RecordAdapter.VH> {
         return items.size();
     }
 
+    /** 长期存档：一律显示完整年月日时分秒，避免跨年后无法区分 */
     static String formatTime(long time) {
-        Calendar now = Calendar.getInstance();
-        Calendar then = Calendar.getInstance();
-        then.setTimeInMillis(time);
-        boolean sameDay = now.get(Calendar.YEAR) == then.get(Calendar.YEAR)
-                && now.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR);
-        String pattern = sameDay ? "HH:mm:ss" : "MM-dd HH:mm";
-        return new SimpleDateFormat(pattern, Locale.getDefault()).format(new Date(time));
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+                .format(new Date(time));
     }
 
     class VH extends RecyclerView.ViewHolder {
@@ -118,6 +114,7 @@ public class RecordAdapter extends RecyclerView.Adapter<RecordAdapter.VH> {
         final TextView title;
         final TextView body;
         final TextView meta;
+        final TextView time;
 
         VH(@NonNull View itemView) {
             super(itemView);
@@ -125,6 +122,7 @@ public class RecordAdapter extends RecyclerView.Adapter<RecordAdapter.VH> {
             title = itemView.findViewById(R.id.title);
             body = itemView.findViewById(R.id.body);
             meta = itemView.findViewById(R.id.meta);
+            time = itemView.findViewById(R.id.time);
 
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override

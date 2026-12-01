@@ -92,6 +92,9 @@ public class DbHelper extends SQLiteOpenHelper {
         getWritableDatabase().update(TABLE, v, "_id=?", new String[]{String.valueOf(id)});
     }
 
+    /**
+     * @param limit <=0 表示不限制条数（搜索历史时用，保证能翻到几年前的记录）
+     */
     public List<Record> list(String query, int limit) {
         String selection = null;
         String[] args = null;
@@ -101,7 +104,8 @@ public class DbHelper extends SQLiteOpenHelper {
             args = new String[]{like, like, like, like};
         }
         Cursor c = getReadableDatabase().query(TABLE, null, selection, args,
-                null, null, "posted_at DESC, _id DESC", String.valueOf(limit));
+                null, null, "posted_at DESC, _id DESC",
+                limit > 0 ? String.valueOf(limit) : null);
         List<Record> out = new ArrayList<>();
         while (c.moveToNext()) {
             out.add(read(c));
