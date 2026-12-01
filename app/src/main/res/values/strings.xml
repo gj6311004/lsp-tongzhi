@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">通知存档</string>
+
+    <string name="banner_text">还没有开启「通知使用权」。开启后本应用才能读取其他应用的通知。</string>
+    <string name="banner_button">去开启</string>
+    <string name="open_settings_failed">打不开系统设置页，请手动到「设置 → 通知 → 通知使用权」里开启</string>
+
+    <string name="search_hint">搜索标题、内容或应用</string>
+    <string name="empty_text">还没有记录\n点右上角菜单里的「选择应用」，勾选要记录的 App</string>
+    <string name="empty_search">没有匹配的记录</string>
+    <string name="untitled">（无标题）</string>
+
+    <string name="picker_title">选择要记录的应用</string>
+    <string name="picker_summary">已勾选 %1$d 个应用</string>
+    <string name="picker_search_hint">搜索应用名称或包名</string>
+    <string name="select_all">全选可见</string>
+    <string name="clear_selection">全不选</string>
+    <string name="done">完成</string>
+
+    <string name="detail_title">通知详情</string>
+    <string name="copy">复制</string>
+    <string name="close">关闭</string>
+    <string name="copied">已复制</string>
+
+    <string name="delete_title">删除记录</string>
+    <string name="delete_confirm">确定删除这一条记录？</string>
+    <string name="delete">删除</string>
+    <string name="cancel">取消</string>
+
+    <string name="clear_title">清空记录</string>
+    <string name="clear_confirm">确定清空全部通知记录？此操作不可恢复。</string>
+    <string name="clear_ok">清空</string>
+
+    <string name="export">导出 CSV</string>
+    <string name="export_empty">没有可导出的记录</string>
+    <string name="export_failed">导出失败：</string>
+
+    <string name="menu_apps">选择应用</string>
+    <string name="menu_export">导出 CSV</string>
+    <string name="menu_clear">清空记录</string>
+</resources>
